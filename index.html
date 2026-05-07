@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PredictMedix | Insurance Predictor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #2563eb; --bg: #f8fafc; --text: #1e293b; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+        .container { background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 100%; max-width: 450px; }
+        h1 { font-weight: 600; color: #0f172a; margin-bottom: 1.5rem; text-align: center; font-size: 1.75rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        label { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; display: block; color: #64748b; }
+        input, select { width: 100%; padding: 0.75rem; border: 1.5px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: all 0.2s; box-sizing: border-box; }
+        input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        .checkbox-group { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+        .checkbox-group input { width: auto; }
+        button { background: var(--primary); color: white; border: none; padding: 0.75rem; border-radius: 8px; font-weight: 600; font-size: 1rem; width: 100%; cursor: pointer; transition: background 0.2s; margin-top: 1rem; }
+        button:hover { background: #1d4ed8; }
+        .nav-links { text-align: center; margin-top: 1.5rem; font-size: 0.875rem; }
+        .nav-links a { color: var(--primary); text-decoration: none; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PredictMedix</h1>
+        <form action="/predict" method="POST">
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" name="age" id="age" placeholder="e.g. 25" required min="1" max="100">
+            </div>
+            <div class="form-group">
+                <label for="sex">Gender</label>
+                <select name="sex" id="sex">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="bmi">BMI (Body Mass Index)</label>
+                <input type="number" step="0.1" name="bmi" id="bmi" placeholder="e.g. 22.5" required>
+            </div>
+            <div class="form-group">
+                <label for="children">Number of Children</label>
+                <input type="number" name="children" id="children" required min="0">
+            </div>
+            <div class="form-group">
+                <label for="smoker">Smoking Status</label>
+                <select name="smoker" id="smoker">
+                    <option value="no">Non-Smoker</option>
+                    <option value="yes">Smoker</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="region">Region</label>
+                <select name="region" id="region">
+                    <option value="northeast">Northeast</option>
+                    <option value="northwest">Northwest</option>
+                    <option value="southeast">Southeast</option>
+                    <option value="southwest">Southwest</option>
+                </select>
+            </div>
+            <label class="checkbox-group">
+                <input type="checkbox" name="future_prediction" value="yes"> 
+                Show 5-Year Future Estimate
+            </label>
+            <button type="submit">Analyze Prediction</button>
+        </form>
+        <div class="nav-links">
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+</body>
+</html>
